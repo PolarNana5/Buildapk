@@ -114,7 +114,22 @@ jobs:
           if [ "${{ github.event.inputs.abi }}" = "arm64-v8a" ]; then
             ABI_ARGS="-PreactNativeArchitectures=arm64-v8a"
           fi
-          ./gradlew assembleRelease --no-daemon $ABI_ARGS
+          ./gradlew assembleRelease --no-daemon --stacktrace --console=plain $ABI_ARGS \
+            2>&1 | tee /tmp/gradle.log
+          STATUS=${PIPESTATUS[0]}
+          if [ "$STATUS" -ne 0 ]; then
+            START=$(grep -n "What went wrong" /tmp/gradle.log | head -1 | cut -d: -f1)
+            if [ -n "$START" ]; then
+              tail -n +"$START" /tmp/gradle.log | head -80 | while IFS= read -r line; do
+                echo "::error::$line"
+              done
+            else
+              tail -80 /tmp/gradle.log | while IFS= read -r line; do
+                echo "::error::$line"
+              done
+            fi
+            exit $STATUS
+          fi
 
       - name: Collect the APK
         id: apk
