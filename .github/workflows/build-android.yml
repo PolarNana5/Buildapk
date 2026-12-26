@@ -74,7 +74,11 @@ jobs:
           distribution: temurin
           java-version: 17
 
-      - uses: android-actions/setup-android@v3
+      # v4: v3 still asks sdkmanager for the deprecated `tools` package, which
+      # Google no longer serves, so the step fails before Gradle ever runs.
+      - uses: android-actions/setup-android@v4
+        with:
+          packages: platform-tools
 
       - name: Install JS dependencies
         run: npm ci
