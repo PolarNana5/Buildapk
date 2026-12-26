@@ -1,0 +1,26 @@
+{
+  "name": "kidz-studio",
+  "private": true,
+  "version": "0.1.0",
+  "description": "KIDZ STUDIO \u2014 mobile music production workstation with a real DSP plugin engine",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "build": "npm run build --workspaces --if-present",
+    "test": "node --test packages/*/test/*.test.mjs",
+    "typecheck": "tsc -p packages/core --noEmit && tsc -p packages/dsp --noEmit && tsc -p apps/mobile --noEmit",
+    "dsp:test": "node --test packages/dsp/test/",
+    "render:demo": "node tools/render-demo.mjs",
+    "test:all": "npm test && npm --prefix apps/mobile test",
+    "demo": "npm run render:demo"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "esbuild": "^0.24.2",
+    "typescript": "^5.7.3"
+  }
+}

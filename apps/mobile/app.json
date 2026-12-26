@@ -1,0 +1,47 @@
+{
+  "expo": {
+    "name": "KIDZ STUDIO",
+    "slug": "kidz-studio",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "dark",
+    "backgroundColor": "#08070d",
+    "splash": {
+      "backgroundColor": "#08070d",
+      "resizeMode": "contain"
+    },
+    "assetBundlePatterns": [
+      "**/*"
+    ],
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "app.kidzstudio.mobile",
+      "infoPlist": {
+        "UIBackgroundModes": [
+          "audio"
+        ]
+      }
+    },
+    "android": {
+      "package": "app.kidzstudio.mobile",
+      "adaptiveIcon": {
+        "backgroundColor": "#08070d",
+        "foregroundImage": "./assets/adaptive-icon.png"
+      },
+      "versionCode": 1,
+      "permissions": [
+        "FOREGROUND_SERVICE",
+        "WAKE_LOCK"
+      ]
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "single",
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [],
+    "scheme": "kidzstudio",
+    "newArchEnabled": false
+  }
+}

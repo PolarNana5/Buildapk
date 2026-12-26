@@ -1,0 +1,57 @@
+# Local Supabase configuration for KIDZ STUDIO.
+#
+# The hosted project this app talks to lives in sa-east-1 and is referenced by
+# apps/mobile/src/supabase/config.ts. This file is for `supabase start` when
+# working on the schema locally.
+
+project_id = "kidz-studio"
+
+[api]
+enabled = true
+port = 54321
+schemas = ["public", "storage"]
+extra_search_path = ["public", "extensions"]
+max_rows = 1000
+
+[db]
+port = 54322
+major_version = 17
+
+[db.pooler]
+enabled = false
+
+[realtime]
+enabled = false
+
+[storage]
+enabled = true
+file_size_limit = "50MiB"
+
+[storage.buckets.assets]
+public = false
+file_size_limit = "50MiB"
+allowed_mime_types = [
+  "audio/wav",
+  "audio/mpeg",
+  "audio/mp4",
+  "audio/x-m4a",
+  "audio/aac",
+  "audio/ogg",
+]
+
+[auth]
+enabled = true
+site_url = "http://localhost:8081"
+additional_redirect_urls = ["kidzstudio://**"]
+jwt_expiry = 3600
+enable_refresh_token_rotation = true
+enable_signup = true
+enable_confirmations = false
+
+[auth.email]
+enable_signup = true
+enable_confirmations = false
+double_confirm_changes = true
+
+[edge_runtime]
+enabled = true
